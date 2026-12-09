@@ -10,7 +10,8 @@ import { manifest } from './src/utils/manifest';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'http://localhost:4322/',
+  // Dirección pública del sitio: la usan el sitemap, el robots.txt y el RSS.
+  site: 'https://www.jhonmurcia.com',
   image: {
     remotePatterns: [{ protocol: 'https' }],
   },
@@ -31,7 +32,14 @@ export default defineConfig({
       drafts: true,
     }),
     compressor({ gzip: true, brotli: true }),
-    sitemap(),
+    sitemap({
+      // Fuera del sitemap: archivos de tags y categorías (páginas delgadas)
+      // y /landig/, que es una copia exacta de /about/.
+      filter: (page) =>
+        !page.includes('/tags/') &&
+        !page.includes('/categories/') &&
+        !page.endsWith('/landig/'),
+    }),
     tailwind(),
     robotsTxt(),
   ],

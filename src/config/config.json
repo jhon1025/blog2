@@ -1,13 +1,13 @@
 {
   "site": {
-    "title": "Jhon Murcia | Desarrollo Web, Automatización y Meta Ads",
+    "title": "Jhon Murcia | Pauta digital en Meta Ads y marketing con IA",
     "base_url": "https://www.jhonmurcia.com",
     "base_path": "/",
     "favicon": "/faviconJhon.png",
     "logoLight": "/logoNegro.png",
     "logoDark": "/logoBlanco.png",
     "lang": "es",
-    "description": "Jhon Murcia es desarrollador web y consultor en marketing digital especializado en landing pages, e-commerce, automatización y campañas de Meta Ads para emprendedores y negocios digitales en Latinoamérica.",
+    "description": "Jhon Murcia, especialista en pauta digital en Meta Ads y fundador de Uconex. Estrategias, casos reales y entrevistas para vender más con anuncios e IA.",
     "pageSize": 6
   },
   "features": {
@@ -16,23 +16,23 @@
   },
   "metadata": {
     "meta_author": "Jhon Murcia",
-    "meta_description": "Servicios de desarrollo web, diseño de landing pages, e-commerce en Shopify, automatización de ventas y gestión profesional de campañas en Meta Ads. Trabajo con emprendedores, startups y negocios digitales.",
+    "meta_description": "Jhon Murcia, especialista en pauta digital en Meta Ads y fundador de Uconex. Estrategias, casos reales y entrevistas para vender más con anuncios e IA.",
     "meta_keywords": [
-      "desarrollador web en Cali",
-      "landing pages",
-      "tiendas online",
-      "Shopify Colombia",
+      "Jhon Murcia",
+      "pauta digital",
       "Meta Ads",
       "Facebook Ads",
-      "automatización de ventas",
+      "Instagram Ads",
+      "estrategia creativa",
       "marketing digital",
+      "inteligencia artificial para negocios",
       "Uconex",
-      "desarrollo web a medida"
+      "Cali"
     ]
   },
   "author": {
     "name": "Jhon Murcia",
     "avatar": "/jhonAvatar3.jpg",
-    "bio": "Desarrollador Web y consultor en marketing digital. Fundador de Uconex. Especialista en landing pages, e-commerce, automatización y campañas de Meta Ads. Ayudo a emprendedores y negocios digitales a crecer con tecnología y estrategias de alto impacto."
+    "bio": "Especialista en pauta digital en Meta Ads y fundador de Uconex. Ayudo a dueños de negocio a vender más con anuncios en Facebook e Instagram y comparto lo que aprendo en YouTube."
   }
 }
