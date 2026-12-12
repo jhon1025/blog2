@@ -10,7 +10,7 @@ import { slugify } from "@utils/slug";
 
 type Props = CollectionEntry<"blog">["data"];
 
-const { title, description, pubDate, updatedDate, heroImage, categories, tags } =
+const { title, description, pubDate, updatedDate, heroImage, categories, tags, metaTitle, video, faqs } =
   Astro.props;
 
 // Datos estructurados del artículo para Google y los motores de IA.
@@ -49,24 +49,48 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 3, name: title, item: pageUrl },
   ],
 };
+const videoSchema = video && {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: video.title,
+  description: video.description,
+  thumbnailUrl: [`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`, imageUrl],
+  uploadDate: video.uploadDate.toISOString(),
+  duration: video.duration,
+  embedUrl: `https://www.youtube.com/embed/${video.id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
+  inLanguage: "es",
+  author: { "@id": "https://www.jhonmurcia.com/#jhon-murcia" },
+};
+const faqSchema = faqs?.length && {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 ---
 
-<Base meta_title={title} description={description} image={heroImage} blogpost>
+<Base meta_title={metaTitle ?? title} description={description} image={heroImage} blogpost>
   <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+  {videoSchema && <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(videoSchema)} />}
+  {faqSchema && <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(faqSchema)} />}
   <article>
     <div class="rounded-lg block overflow-hidden mb-8">
       {
         heroImage && (
-          <figure class="w-auto h-auto md:h-[480px] object-cover">
+          <figure class="aspect-video">
             <Image
-              class="transition duration-300 ease-in-out hover:scale-110"
+              class="w-full h-full object-cover transition duration-300 ease-in-out hover:scale-110"
               src={heroImage}
               alt={title}
-              width={960}
-              height={480}
+              width={1280}
+              height={720}
               decoding="async"
-              loading="lazy"
+              loading="eager"
             />
           </figure>
         )
@@ -87,11 +111,16 @@ const breadcrumbSchema = {
               loading="lazy"
             />
           </figure>
-          <span>{config.author.name}</span>
+          <a href="/about/" rel="author" class="hover:text-primary">{config.author.name}</a>
         </div>
         <div class="mx-3 flex items-center flex-wrap font-medium mt-2">
           <CalendarIcon />
           <FormattedDate date={pubDate} />
+          {updatedDate && (
+            <span class="ml-1">
+              (actualizado: <FormattedDate date={updatedDate} />)
+            </span>
+          )}
         </div>
         <div class="mx-3 flex items-center flex-wrap font-medium mt-2">
           <CategoryIcon />
@@ -110,6 +139,19 @@ const breadcrumbSchema = {
     </div>
     <div class="prose prose-green prose-md md:prose-lg min-w-full">
       <slot />
+      {
+        faqs?.length && (
+          <section>
+            <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+            {faqs.map((f) => (
+              <>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </>
+            ))}
+          </section>
+        )
+      }
     </div>
     <div class="mt-8">
       {
