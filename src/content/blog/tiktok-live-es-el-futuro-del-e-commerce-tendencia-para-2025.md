@@ -31,13 +31,6 @@ Si estás buscando una forma efectiva y económica de vender tus productos, dale
 
 **Dale play al video y conoce la experiencia completa con TikTok Live:**
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <iframe 
-    width="560" 
-    height="315" 
-    src="https://www.youtube.com/embed/VYBlkYbHB3s?start=7" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-    allowfullscreen>
-  </iframe>
+<div class="aspect-video not-prose my-8">
+  <iframe class="w-full h-full rounded-lg" src="https://www.youtube-nocookie.com/embed/VYBlkYbHB3s?start=7" title="TikTok Live en acción, video de Jhon Murcia en YouTube" loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
