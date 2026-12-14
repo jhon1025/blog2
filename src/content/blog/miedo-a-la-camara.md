@@ -3,6 +3,7 @@ title: 'Sabes mucho de tu negocio, pero te da miedo la cámara'
 metaTitle: 'Cómo perder el miedo a la cámara si sabes mucho de tu negocio'
 description: 'Me invitaron a Telepacífico, me puse nervioso y me tocó parar varias veces. Te cuento cómo quitarse el miedo a la cámara si sabes mucho de tu negocio.'
 pubDate: '2026-12-14T23:00:00.000Z'
+heroImage: '/blog/miedo-a-la-camara.webp'
 categories: ['marca personal']
 tags: ['creación de contenido', 'marca personal', 'miedo a la cámara']
 video:
